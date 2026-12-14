@@ -1,0 +1,553 @@
+
+# 🚇 MetroGuard AI
+
+### Intelligent Metro Crowd Monitoring, Density Estimation & Passenger Guidance
+
+**Predict. Optimize. Prevent.**
+
+MetroGuard AI is a student-developed prototype for intelligent metro crowd monitoring, density estimation, congestion detection, crowd prediction, and passenger guidance.
+
+The system combines computer vision, YOLOv8, OpenCV, Python, FastAPI, and React to demonstrate zone-wise crowd monitoring and decision-support features.
+
+> **Disclaimer:** MetroGuard AI is an independent student prototype. It is not affiliated with, approved by, or endorsed by BMRCL. It does not connect to actual metro CCTV, trains, signalling systems, or station displays. Some features use simulated demonstration data.
+
+---
+
+## 📌 Table of Contents
+
+1. About the Project
+2. Problem Statement
+3. Objectives
+4. Proposed Solution
+5. System Block Diagram
+6. Working Principle
+7. Main Features
+8. Technology Stack
+9. Project Structure
+10. Hardware and Software Requirements
+11. Installation and Execution
+12. YOLO Detection Workflow
+13. System Architecture
+14. API Endpoints
+15. Applications
+16. Advantages
+17. Limitations
+18. Future Enhancements
+19. Screenshots
+20. Useful Web Links
+21. Contributors
+22. License
+
+---
+
+## 🚨 1. Problem Statement
+
+Metro stations experience heavy passenger movement, particularly during peak hours.
+
+High crowd density around platforms, staircases, escalators, interchange corridors, and exits can create congestion and inconvenience for passengers.
+
+Traditional monitoring methods may not provide sufficient zone-wise crowd information or early indications of developing congestion.
+
+Therefore, an intelligent monitoring system is proposed to estimate passenger density, identify crowded zones, predict crowd trends, and provide passenger and staff decision-support information.
+
+## 🎯 2. Objectives
+
+- Monitor passenger density in different metro station zones.
+- Detect people using computer vision and YOLOv8.
+- Estimate zone-wise passenger counts.
+- Classify crowd density based on configured zone capacities.
+- Display crowd information through a web dashboard.
+- Demonstrate short-term crowd forecasting.
+- Provide passenger guidance and coach occupancy information.
+- Generate crowd analytics and hotspot information.
+- Explore an edge-processing system for sending anonymous crowd counts.
+
+## 💡 3. Proposed Solution
+
+MetroGuard AI provides a web-based crowd monitoring and passenger guidance prototype.
+
+It consists of three major modules:
+
+**1. Frontend Module**
+- Developed using React and Vite.
+- Provides passenger and staff interfaces.
+- Displays crowd analytics, predictions, reports, and guidance.
+
+**2. Backend Module**
+- Developed using Python and FastAPI.
+- Receives zone-wise crowd counts.
+- Processes uploaded images and videos.
+- Provides zone information and crowd forecasts.
+
+**3. Computer Vision Module**
+- Uses OpenCV for image and video processing.
+- Uses YOLOv8 for person detection.
+- Calculates zone-wise passenger counts.
+- Transfers anonymous count information to the backend.
+
+## 🧩 4. System Block Diagram
+
+```mermaid
+flowchart TD
+    A[Camera / Uploaded Image / Video] --> B[OpenCV Processing]
+    B --> C[YOLOv8 Person Detection]
+    C --> D[Bounding Box Detection]
+    D --> E[Zone Mapping]
+    E --> F[Zone-wise Passenger Counting]
+    F --> G[FastAPI Backend]
+    G --> H[Count Storage]
+    H --> I[Crowd Density Analysis]
+    H --> J[Crowd Forecasting]
+    I --> K[React Web Application]
+    J --> K
+    L[Simulated Demonstration Data] --> K
+    K --> M[Passenger Portal]
+    K --> N[Staff Dashboard]
+    K --> O[Analytics and Reports]
+    K --> P[Passenger Guidance]
+```
+
+## ⚙️ 5. Working Principle
+
+1. Camera footage or an uploaded image/video is provided as input.
+2. OpenCV reads and processes the input.
+3. YOLOv8 detects people in the selected frames.
+4. Bounding boxes are generated around detected people.
+5. The detected people are assigned to predefined station zones.
+6. The system calculates the number of people in each zone.
+7. Zone-wise counts are transferred to the FastAPI backend.
+8. The backend provides crowd information and forecast data.
+9. The React frontend displays the information through dashboards and visualizations.
+10. Passenger and staff interfaces demonstrate crowd guidance and operational decision support.
+
+## ✨ 6. Main Features
+
+### Passenger Portal
+- Station selection.
+- Metro route information.
+- Coach occupancy demonstration.
+- Passenger crowd information.
+- Boarding guidance.
+- Crowd-report form demonstration.
+- English/Kannada interface toggle.
+
+### Staff Dashboard
+- Station overview.
+- Crowd monitoring interface.
+- Camera and video analysis.
+- Zone-wise crowd information.
+- Crowd density analytics.
+- Heatmap-style visualization.
+- Crowd prediction.
+- Hotspot identification.
+- Dispatch recommendations.
+- Smart signage preview.
+- Platform display preview.
+- Reports and CSV export.
+
+### AI and Computer Vision
+- YOLOv8 person detection.
+- OpenCV image processing.
+- Video frame analysis.
+- Zone-wise passenger counting.
+- Crowd density estimation.
+- Short-term trend-based forecasting.
+
+> Note: Login, signage, dispatch, train optimization, and control-centre features are demonstrations. They do not control real metro infrastructure.
+
+## 🛠 7. Technology Stack
+
+| Category | Technology |
+|---|---|
+| Frontend | React.js |
+| Frontend Tool | Vite |
+| Programming Language | JavaScript |
+| Backend | Python |
+| Backend Framework | FastAPI |
+| API Server | Uvicorn |
+| Computer Vision | OpenCV |
+| Object Detection | YOLOv8 |
+| Charts | Chart.js |
+| Icons | Lucide React |
+| Data Exchange | JSON |
+| Configuration | JSON |
+
+## 📁 8. Project Structure
+
+```text
+metroguard-react/
+│
+├── index.html
+├── package.json
+├── vite.config.js
+├── requirements.txt
+├── README.md
+│
+├── config/
+│   └── zones.json
+│
+├── edge/
+│   └── detect.py
+│
+├── backend/
+│   ├── main.py
+│   ├── zones.py
+│   └── README.md
+│
+└── src/
+    │
+    ├── main.jsx
+    ├── App.jsx
+    ├── styles.css
+    │
+    ├── api/
+    │   └── client.js
+    │
+    ├── components/
+    │   ├── ui.jsx
+    │   ├── Layout.jsx
+    │   ├── CamTile.jsx
+    │   └── MediaView.jsx
+    │
+    ├── data/
+    │   ├── auth.jsx
+    │   ├── cams.js
+    │   ├── stations.js
+    │   ├── recs.js
+    │   ├── simulation.jsx
+    │   └── uploads.js
+    │
+    └── pages/
+        ├── Home.jsx
+        ├── Login.jsx
+        ├── Passenger.jsx
+        ├── Dashboard.jsx
+        ├── Camera.jsx
+        ├── Detection.jsx
+        ├── Coach.jsx
+        ├── Signage.jsx
+        ├── Analytics.jsx
+        ├── Prediction.jsx
+        ├── Dispatch.jsx
+        ├── Control.jsx
+        ├── Optimize.jsx
+        ├── Platform.jsx
+        ├── Reports.jsx
+        ├── Settings.jsx
+        └── About.jsx
+```
+
+### Description of Important Files
+
+| File | Purpose |
+|---|---|
+| App.jsx | Main React application |
+| main.jsx | React entry point |
+| styles.css | Application styling |
+| Login.jsx | Demo login interface |
+| Dashboard.jsx | Staff dashboard |
+| Passenger.jsx | Passenger portal |
+| Camera.jsx | Camera and upload interface |
+| Detection.jsx | Detection results |
+| Analytics.jsx | Crowd analytics |
+| Prediction.jsx | Crowd prediction |
+| backend/main.py | FastAPI backend |
+| backend/zones.py | Zone processing |
+| edge/detect.py | Edge detection script |
+| config/zones.json | Station zone configuration |
+| api/client.js | Frontend API communication |
+
+## 💻 9. Hardware and Software Requirements
+
+### Hardware Requirements
+
+- Laptop or desktop computer.
+- Webcam or authorized video input for detection.
+- Minimum 8 GB RAM recommended.
+- Internet connection for initial dependency and model installation.
+
+### Software Requirements
+
+- Windows / Linux / macOS.
+- Python 3.9–3.12 recommended.
+- Node.js 18 or later.
+- npm.
+- Visual Studio Code.
+- Modern web browser.
+
+## ▶️ 10. Installation and Execution
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
+cd metroguard-react
+```
+
+Replace the URL with your actual GitHub repository.
+
+### Step 2: Install Frontend Dependencies
+
+```bash
+npm install
+```
+
+### Step 3: Start Frontend
+
+```bash
+npm run dev
+```
+
+Open:
+
+http://localhost:5173
+
+### Step 4: Create Python Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+For Windows PowerShell:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### Step 5: Install Python Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 6: Start Backend
+
+```bash
+cd backend
+uvicorn main:app --reload --port 8000
+```
+
+Backend URL:
+
+http://localhost:8000
+
+API documentation:
+
+http://localhost:8000/docs
+
+Health check:
+
+http://localhost:8000/api/health
+
+## 🤖 11. YOLO Detection Workflow
+
+MetroGuard AI uses YOLOv8 for person detection.
+
+### Image and Video Analysis
+
+1. Upload an image or video through the website.
+2. The frontend sends the media to the backend.
+3. OpenCV processes the media.
+4. YOLOv8 identifies people.
+5. Bounding boxes are generated.
+6. Detected people are mapped to configured zones.
+7. Zone-wise counts are returned to the frontend.
+
+### Webcam Detection
+
+The optional edge script can process webcam or video input.
+
+Example:
+
+```bash
+python edge/detect.py --video 0 --station Majestic --show
+```
+
+For a video file:
+
+```bash
+python edge/detect.py --video sample.mp4 --station Majestic --show --loop
+```
+
+Use only video footage you are authorized to process.
+
+## 🏗 12. System Architecture
+
+```mermaid
+flowchart LR
+    subgraph INPUT
+        A[Camera]
+        B[Image]
+        C[Video]
+    end
+
+    subgraph PROCESSING
+        D[OpenCV]
+        E[YOLOv8]
+        F[Zone Mapping]
+    end
+
+    subgraph BACKEND
+        G[Python FastAPI]
+        H[Count Processing]
+        I[Forecast]
+    end
+
+    subgraph FRONTEND
+        J[React Dashboard]
+        K[Passenger Portal]
+        L[Staff Dashboard]
+        M[Reports]
+    end
+
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    H --> J
+    I --> J
+    J --> K
+    J --> L
+    J --> M
+```
+
+## 🔌 13. API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/health | Backend health check |
+| POST | /api/ingest | Receives zone-wise counts |
+| GET | /api/stations/{station}/zones | Returns zone information |
+| GET | /api/stations/{station}/forecast | Returns crowd forecast |
+| POST | /api/analyze | Analyses uploaded image/video |
+
+## 🌍 14. Applications
+
+- Metro railway stations.
+- Railway platforms.
+- Bus terminals.
+- Airports.
+- Public transportation hubs.
+- Shopping malls.
+- Exhibition centres.
+- Large public gathering spaces.
+
+These are potential application areas, not validated deployments.
+
+## ✅ 15. Advantages
+
+- Automated person detection demonstration.
+- Zone-wise crowd estimation.
+- Visual crowd monitoring.
+- Centralized dashboard.
+- Passenger information support.
+- Computer vision-based analysis.
+- Modular frontend and backend architecture.
+- Expandable for future IoT integration.
+
+## ⚠️ 16. Limitations
+
+- Detection accuracy depends on camera quality and environmental conditions.
+- Dense crowds and occlusion may affect counting accuracy.
+- Current zone coordinates require camera-specific calibration.
+- Forecasting uses a simple linear trend.
+- Some frontend information is simulated.
+- Demo login is not production-grade authentication.
+- Zone capacities are illustrative.
+- The prototype does not control actual metro infrastructure.
+
+## 🚀 17. Future Enhancements
+
+1. Integration with authorized real-time camera feeds.
+2. Improved crowd counting models.
+3. Advanced machine-learning-based crowd forecasting.
+4. IoT-based monitoring.
+5. Secure user authentication.
+6. Database integration.
+7. Real-time alert notifications.
+8. Edge AI deployment.
+9. Mobile application integration.
+10. Improved multilingual passenger guidance.
+11. Performance evaluation using real, authorized datasets.
+
+## 📸 18. Screenshots
+
+Add actual screenshots of the running application inside a folder named `screenshots`.
+
+Suggested screenshots:
+
+- Home page.
+- Login page.
+- Passenger portal.
+- Staff dashboard.
+- Camera detection page.
+- Crowd analytics.
+- Crowd prediction.
+- Reports page.
+
+Example:
+
+```markdown
+![MetroGuard Dashboard](screenshots/dashboard.png)
+```
+
+## 🌐 19. Useful Web Links
+
+### Technologies Used
+
+- React: https://react.dev/
+- Vite: https://vite.dev/
+- Python: https://www.python.org/
+- FastAPI: https://fastapi.tiangolo.com/
+- Uvicorn: https://www.uvicorn.org/
+- OpenCV: https://opencv.org/
+- OpenCV Documentation: https://docs.opencv.org/
+- Ultralytics YOLO: https://docs.ultralytics.com/
+- Chart.js: https://www.chartjs.org/
+- Node.js: https://nodejs.org/
+
+### Project Links
+
+- GitHub Repository: ADD_YOUR_GITHUB_LINK
+- Live Website: ADD_YOUR_DEPLOYED_WEBSITE_LINK
+- Backend API: ADD_YOUR_BACKEND_LINK
+- Demonstration Video: ADD_YOUR_YOUTUBE_LINK
+
+## 👥 20. Contributors
+
+**Project: MetroGuard AI**
+
+Team Members:
+
+- Member 1 – ADD NAME
+- Member 2 – ADD NAME
+- Member 3 – ADD NAME
+- Member 4 – ADD NAME
+
+Department: Electronics and Instrumentation Engineering
+
+College: ADD COLLEGE NAME
+
+## 📄 21. License
+
+This project is developed for academic and educational purposes.
+
+No license file is currently included. A suitable open-source license can be added after agreement among the project contributors.
+
+---
+
+<p align="center">
+
+# 🚇 MetroGuard AI
+
+### Predict. Optimize. Prevent.
+
+**Intelligent Metro Crowd Monitoring and Passenger Guidance System**
+
+Developed as an academic project.
+
+</p>
